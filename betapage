@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Master — Android Beta</title>
+  <meta name="description" content="Tax Master helpt je geen relevante Belgische belastingcodes te missen bij je personenbelasting. Android-beta, beperkt aantal testers." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue: #0052CC;
+      --blue-dark: #003A99;
+      --teal: #00B8A9;
+      --ink: #1F2933;
+      --muted: #5B6472;
+      --surface: #F5F7FA;
+      --white: #FFFFFF;
+      --border: #E3E8EF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--blue-dark);
+    }
+
+    .hero {
+      position: relative;
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(0, 184, 169, 0.13), transparent 60%),
+        radial-gradient(760px 420px at 10% 0%, rgba(0, 82, 204, 0.13), transparent 60%),
+        var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 82, 204, 0.08);
+      color: var(--blue);
+      border: 1px solid rgba(0, 82, 204, 0.18);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -1.4px;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 82, 204, 0.22);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .button-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--blue);
+      border: 1.5px solid rgba(0, 82, 204, 0.25);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 16px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--blue);
+      background: rgba(0, 82, 204, 0.04);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .phone-card {
+      background: linear-gradient(160deg, #FFFFFF, #F2F6FB);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 24px 70px rgba(15, 32, 60, 0.13);
+    }
+
+    .phone-screen {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .phone-title {
+      font-weight: 750;
+      font-size: 16px;
+    }
+
+    .phone-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(0, 82, 204, 0.08);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .mock-row {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .mock-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mock-value {
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .mock-code {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 82, 204, 0.06);
+      border: 1px solid rgba(0, 82, 204, 0.16);
+      border-radius: 13px;
+      padding: 13px 14px;
+    }
+
+    .mock-code strong {
+      font-size: 14px;
+    }
+
+    .mock-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(0, 184, 169, 0.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .android-banner {
+      margin-top: 34px;
+      background: var(--white);
+      border: 1px solid rgba(0, 82, 204, 0.2);
+      border-left: 5px solid var(--blue);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 10px 30px rgba(15, 32, 60, 0.06);
+    }
+
+    .android-icon {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 82, 204, 0.09);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .android-title {
+      margin: 0 0 4px;
+      font-weight: 750;
+      font-size: 16px;
+    }
+
+    .android-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 750;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 3.4vw, 37px);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 32, 60, 0.05);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(0, 82, 204, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .beta-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 22px 60px rgba(15, 32, 60, 0.09);
+    }
+
+    .beta-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .beta-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .android-only {
+      flex: 0 0 auto;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 750;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tally-frame {
+      width: 100%;
+      min-height: 640px;
+      border: none;
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .form-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .iphone-card {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: var(--white);
+      border-radius: 26px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .iphone-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .iphone-text {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+    }
+
+    .iphone-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .iphone-frame {
+      width: 100%;
+      height: 180px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+    }
+
+    .iphone-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .incentive-card {
+      background: var(--white);
+      border: 1px solid rgba(0, 82, 204, 0.18);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(15, 32, 60, 0.08);
+    }
+
+    .incentive-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .incentive-sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .perk-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .perk {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+    }
+
+    .perk-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(0, 82, 204, 0.09);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .perk strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .perk span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--white);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 52px 0 44px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .iphone-card {
+        grid-template-columns: 1fr;
+      }
+
+      .perk-list {
+        grid-template-columns: 1fr;
+      }
+
+      .header-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark">TM</div>
+        <div class="brand-name">Tax Master</div>
+      </a>
+
+      <a class="header-cta" href="#beta">
+        Vraag vroege toegang
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="pill">
+              <span class="pill-dot"></span>
+              Android-beta · Beperkt aantal testers
+            </span>
+
+            <h1>
+              Mis geen relevante<br />
+              belastingcodes bij je<br />
+              <span style="color: var(--blue);">personenbelasting.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Tax Master helpt je ontdekken welke codes relevant kunnen zijn voor jouw situatie:
+              loon, studentenjob, beleggingen, lening, spaarrente en meer.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button-primary" href="#beta">
+                Vraag Android-toegang
+              </a>
+
+              <a class="button-secondary" href="#iphone">
+                iPhone-wachtlijst
+              </a>
+            </div>
+
+            <p class="hero-note">
+              De beta focust op het ontdekken van relevante belastingcodes.
+              Volledige belastingberekeningen komen in een latere versie.
+            </p>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <div class="phone-title">Jouw situatie</div>
+                <div class="phone-badge">Beta</div>
+              </div>
+
+              <div class="mock-row">
+                <div class="mock-label">Burgerlijke staat</div>
+                <div class="mock-value">Ongehuwd</div>
+              </div>
+
+              <div class="mock-row">
+                <div class="mock-label">Inkomen</div>
+                <div class="mock-value">Werknemer</div>
+              </div>
+
+              <div class="mock-row">
+                <div class="mock-label">Financiële situatie</div>
+                <div class="mock-value">Beleggingen · Spaarrente</div>
+              </div>
+
+              <div class="mock-code">
+                <div>
+                  <strong>Relevante codes gevonden</strong>
+                  <div class="mock-label">Voor jouw situatie</div>
+                </div>
+                <div class="mock-tag">Overzicht</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="android-banner">
+          <div class="android-icon">🤖</div>
+          <div>
+            <p class="android-title">Deze beta is momenteel alleen beschikbaar voor Android</p>
+            <p class="android-text">
+              Tax Master is nog niet beschikbaar voor iPhone. Heb je een iPhone?
+              Laat hieronder je e-mail achter en je komt op de iOS-wachtlijst.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Wat Tax Master doet</div>
+          <h2>Ontdek welke belastingcodes relevant kunnen zijn</h2>
+          <p class="section-sub">
+            Tax Master loopt door een korte vragenflow en toont welke codes relevant kunnen zijn voor jouw situatie.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-icon">🧭</div>
+            <h3>Code-ontdekking</h3>
+            <p>
+              Ontdek welke Belgische belastingcodes mogelijk relevant zijn op basis van jouw antwoorden.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🧾</div>
+            <h3>Duidelijk overzicht</h3>
+            <p>
+              Zie een overzicht van relevante codes, zonder dat je zelf door alle fiscale rubrieken moet zoeken.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Privacy-first</h3>
+            <p>
+              Je fiscale antwoorden blijven lokaal op je toestel. Feedback is optioneel en wordt niet aan je naam gekoppeld.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beta">
+      <div class="container">
+        <div class="beta-card">
+          <div class="beta-head">
+            <h2 class="beta-title">Vraag vroege toegang</h2>
+            <div class="android-only">Android only</div>
+          </div>
+
+          <p class="section-sub" style="margin-bottom: 18px;">
+            Vul het formulier in om mee te doen aan de Android-beta.
+            Als je een iPhone hebt, gebruik dan de iPhone-wachtlijst hieronder.
+          </p>
+
+          <iframe
+            class="tally-frame"
+            src="https://tally.so/embed/JOUW_ANDROID_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            loading="lazy"
+            title="Tax Master Android-beta aanmelding">
+          </iframe>
+
+          <p class="form-note">
+            Door je aan te melden help je Tax Master verbeteren. Feedback is optioneel en wordt niet aan je naam gekoppeld.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="iphone">
+      <div class="container">
+        <div class="iphone-card">
+          <div>
+            <h2 class="iphone-title">iPhone-gebruiker?</h2>
+            <p class="iphone-text">
+              Tax Master is momenteel alleen beschikbaar voor Android.
+              Laat je e-mail achter en ontvang een bericht zodra de iOS-versie beschikbaar is.
+            </p>
+
+            <div class="iphone-form">
+              <iframe
+                class="iphone-frame"
+                src="https://tally.so/embed/JOUW_IPHONE_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                loading="lazy"
+                title="Tax Master iPhone-wachtlijst">
+              </iframe>
+            </div>
+
+            <p class="iphone-note">
+              We sturen je enkel een update wanneer de iOS-versie beschikbaar is.
+            </p>
+          </div>
+
+          <div style="font-size: 44px;">📱</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="incentive-card">
+          <h2 class="incentive-title">Word Founding Tester</h2>
+          <p class="incentive-sub">
+            Test Tax Master vóór de publieke launch en help bepalen welke functies we als volgende bouwen.
+          </p>
+
+          <ul class="perk-list">
+            <li class="perk">
+              <div class="perk-icon">★</div>
+              <div>
+                <strong>12 maanden gratis Premium</strong>
+                <span>Bij de publieke lancering van de betaalde functies.</span>
+              </div>
+            </li>
+
+            <li class="perk">
+              <div class="perk-icon">⚡</div>
+              <div>
+                <strong>Early access</strong>
+                <span>Krijg nieuwe functies vóór de publieke release.</span>
+              </div>
+            </li>
+
+            <li class="perk">
+              <div class="perk-icon">💡</div>
+              <div>
+                <strong>Invloed op de roadmap</strong>
+                <span>Jouw feedback helpt bepalen wat we als volgende bouwen.</span>
+              </div>
+            </li>
+
+            <li class="perk">
+              <div class="perk-icon">🚀</div>
+              <div>
+                <strong>Prioriteitsaccess</strong>
+                <span>Krijg als eerste toegang tot de volgende grote release.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-text">
+        Tax Master is een onafhankelijke, niet-officiële app en is niet gelieerd aan de FOD Financiën.
+      </p>
+
+      <div class="footer-links">
+        <a href="/privacy.html">Privacybeleid</a>
+        <a href="/terms.html">Gebruiksvoorwaarden</a>
+        <a href="mailto:contact.illimanistudio@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
