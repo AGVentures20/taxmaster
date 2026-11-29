@@ -214,188 +214,216 @@
       margin: 0;
     }
 
-    /* ============ MOCKUP ============
-       Makkelijk aan te passen:
-       - Tekst: pas de tekst in <!-- MOCKUP --> aan.
-       - Echte screenshot: zie de uitleg in de HTML bij de mockup.
-    */
-    .mockup-wrap {
+    /* ============ MOCKUP (gebaseerd op het echte app-design) ============ */
+    .tm-mock {
       position: relative;
-      display: flex;
-      justify-content: center;
-      padding: 10px 0;
+      width: 100%;
+      max-width: 460px;
+      height: 610px;
+      margin: 0 auto;
     }
 
-    .phone {
-      position: relative;
-      width: 290px;
-      border-radius: 40px;
-      padding: 11px;
-      background: #0F1B2D;
-      box-shadow: 0 30px 80px rgba(15, 32, 60, 0.28);
+    .tm-phone {
+      position: absolute;
+      width: 272px;
+      border-radius: 38px;
+      padding: 10px;
+      background: #101828;
+      box-shadow: 0 30px 80px rgba(15, 32, 60, 0.30);
     }
 
-    .phone::before {
+    .tm-phone-front { right: 0; top: 0; z-index: 2; }
+
+    .tm-phone-back {
+      left: 0;
+      top: 58px;
+      z-index: 1;
+      transform: rotate(-3deg) scale(0.94);
+    }
+
+    .tm-screen {
+      position: relative;
+      background: #FAFBFD;
+      border-radius: 29px;
+      overflow: hidden;
+      min-height: 560px;
+      font-family: Roboto, "Inter", system-ui, sans-serif;
+      color: #1B1B1F;
+    }
+
+    .tm-screen::before {
       content: "";
       position: absolute;
-      top: 17px;
+      top: 9px;
       left: 50%;
       transform: translateX(-50%);
-      width: 84px;
-      height: 20px;
-      background: #0F1B2D;
-      border-radius: 0 0 14px 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #101828;
       z-index: 3;
     }
 
-    .phone-screen {
-      position: relative;
-      background: var(--white);
-      border-radius: 30px;
-      overflow: hidden;
-      min-height: 500px;
+    .tm-status {
       display: flex;
-      flex-direction: column;
-    }
-
-    .screen-shot {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .app-top {
-      padding: 34px 18px 14px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      color: var(--white);
-    }
-
-    .app-title {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-weight: 750;
-      font-size: 15px;
+      padding: 9px 20px 0;
+      font-size: 11px;
+      font-weight: 600;
+      height: 30px;
+    }
+
+    .tm-dots {
+      width: 34px;
+      height: 8px;
+      margin-top: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #1B1B1F 0 30%, transparent 30% 38%, #1B1B1F 38% 62%, transparent 62% 70%, #1B1B1F 70%);
+      opacity: 0.55;
+    }
+
+    .tm-appbar { padding: 8px 18px 12px; font-size: 18px; font-weight: 500; }
+    .tm-content { padding: 0 12px 16px; }
+
+    /* Resultaatkaart */
+    .tm-section {
+      background: #FFFFFF;
+      border: 1px solid rgba(116, 119, 127, 0.36);
+      border-radius: 12px;
       margin-bottom: 12px;
     }
 
-    .app-beta {
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 8px;
-      border-radius: 999px;
-    }
-
-    .progress {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 55%;
-      background: var(--white);
-      border-radius: 999px;
-    }
-
-    .progress-label {
-      margin-top: 8px;
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .app-body {
-      padding: 20px 18px;
-      flex: 1;
-    }
-
-    .app-question {
-      font-size: 17px;
-      font-weight: 750;
-      line-height: 1.25;
-      letter-spacing: -0.3px;
-      margin: 0 0 6px;
-    }
-
-    .app-help {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-
-    .app-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      font-size: 14px;
+    .tm-section-title {
+      padding: 12px 14px 4px;
+      font-size: 13px;
       font-weight: 600;
-      background: var(--white);
-    }
-
-    .app-option.selected {
-      border-color: var(--blue);
-      background: var(--blue-soft);
       color: var(--blue);
     }
 
-    .app-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
+    .tm-rows { padding: 0 8px; }
+    .tm-row + .tm-row { border-top: 1px solid rgba(116, 119, 127, 0.30); }
+
+    .tm-row-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 2px;
     }
 
-    .app-option.selected .app-check {
-      background: var(--blue);
-      border-color: var(--blue);
-      box-shadow: inset 0 0 0 3px var(--white);
+    .tm-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: #5B6472; }
+    .tm-ic-sm { width: 12px; height: 12px; fill: currentColor; }
+    .tm-row-text { flex: 1; min-width: 0; }
+
+    .tm-desc {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .app-next {
-      margin-top: 14px;
-      background: var(--blue);
-      color: var(--white);
-      text-align: center;
+    .tm-short {
+      font-size: 10px;
+      color: #5B6472;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tm-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .tm-amount {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
       font-weight: 700;
-      font-size: 14px;
-      padding: 13px;
-      border-radius: 14px;
+      color: #1B1B1F;
     }
 
-    .float-card {
-      position: absolute;
-      left: -30px;
-      bottom: 46px;
-      width: 220px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 15px;
-      box-shadow: 0 18px 44px rgba(15, 32, 60, 0.16);
-      z-index: 4;
-    }
+    .tm-amount .tm-ic-sm { fill: #5B6472; }
 
-    .float-label {
+    .tm-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11px;
       font-weight: 700;
-      color: #008C80;
-      background: rgba(0, 184, 169, 0.12);
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      color: var(--blue);
+      background: rgba(0, 82, 204, 0.10);
+      border-radius: 7px;
+      padding: 4px 6px;
     }
 
-    .float-title { font-size: 14px; font-weight: 750; margin: 0 0 3px; }
-    .float-text { font-size: 12px; color: var(--muted); margin: 0; }
+    .tm-expand { padding: 0 6px 12px 25px; }
+    .tm-official { font-size: 11px; font-weight: 600; }
+    .tm-extra { font-size: 10.5px; color: #5B6472; margin-top: 3px; line-height: 1.35; }
+
+    /* Meerkeuzevraag */
+    .tm-qcard {
+      background: #FFFFFF;
+      border: 1px solid rgba(116, 119, 127, 0.36);
+      border-radius: 12px;
+      padding: 14px 14px 6px;
+    }
+
+    .tm-qtitle { font-size: 15px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
+
+    .tm-opt {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      padding: 6px 2px;
+    }
+
+    .tm-opt + .tm-opt { border-top: 1px solid rgba(116, 119, 127, 0.38); }
+
+    .tm-cb {
+      position: relative;
+      width: 17px;
+      height: 17px;
+      border-radius: 3px;
+      border: 2px solid #5B6472;
+      flex: 0 0 auto;
+    }
+
+    .tm-cb-on { background: var(--blue); border-color: var(--blue); }
+
+    .tm-cb-on::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      width: 4px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .tm-opt-label { font-size: 13px; color: #5B6472; }
+    .tm-opt-on .tm-opt-label { color: #1B1B1F; font-weight: 600; }
+    .tm-opt-disabled .tm-cb { border-color: rgba(91, 100, 114, 0.35); }
+    .tm-opt-disabled .tm-opt-label { color: rgba(91, 100, 114, 0.55); }
+
+    .tm-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
 
     /* ============ ANDROID BANNER ============ */
     .android-banner {
@@ -515,6 +543,8 @@
     }
 
     .form-intro { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+    .form-intro a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .form-intro a:hover { text-decoration: underline; }
 
     .tally-frame {
       width: 100%;
@@ -583,12 +613,7 @@
       display: block;
     }
 
-    .iphone-note {
-      margin: 8px 4px 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    .iphone-note { margin: 8px 4px 0; font-size: 12px; color: var(--muted); }
     .iphone-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
     .iphone-note a:hover { text-decoration: underline; }
 
@@ -672,6 +697,7 @@
 
     .footer-links a:hover { text-decoration: underline; }
 
+    /* ============ RESPONSIVE ============ */
     @media (max-width: 900px) {
       .hero { padding: 52px 0 44px; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -679,8 +705,10 @@
       .perk-list { grid-template-columns: 1fr; }
       .iphone-card { grid-template-columns: 1fr; padding: 24px; }
       .header-cta { display: none; }
-      .float-card { left: 50%; transform: translateX(-50%); bottom: -14px; }
-      .mockup-wrap { padding-bottom: 36px; }
+
+      .tm-mock { height: auto; max-width: 300px; padding-bottom: 26px; }
+      .tm-phone-back { display: none; }
+      .tm-phone-front { position: relative; }
     }
   </style>
 </head>
@@ -730,53 +758,111 @@
           </div>
 
           <!-- ============ MOCKUP ============
-               OPTIE A (nu actief): de getekende mockup hieronder, pas gewoon de tekst aan.
-               OPTIE B (echte screenshot): verwijder alles binnen <div class="phone-screen">
-               en zet daar enkel dit in:
-               <img class="screen-shot" src="screenshot.png" alt="Tax Master app" />
-               Upload screenshot.png naar dezelfde map in je repo.
+               Pas de teksten hieronder aan zodat ze overeenkomen met je echte app.
+               Echte screenshots gebruiken? Vervang de inhoud van elke <div class="tm-screen">
+               door: <img src="result.png" alt="Tax Master" style="width:100%;display:block;">
+               (upload result.png / question.png naar dezelfde map in je repo)
           -->
-          <div class="mockup-wrap">
-            <div class="phone">
-              <div class="phone-screen">
-                <div class="app-top">
-                  <div class="app-title">
-                    <span>Tax Master</span>
-                    <span class="app-beta">BETA</span>
+          <div class="tm-mock">
+            <!-- Iconen (Material) -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <symbol id="tm-i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+              <symbol id="tm-i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+              <symbol id="tm-i-more" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+              <symbol id="tm-i-less" viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></symbol>
+            </svg>
+
+            <!-- Achterste scherm: meerkeuzevraag -->
+            <div class="tm-phone tm-phone-back">
+              <div class="tm-screen">
+                <div class="tm-status"><span>12:30</span><span class="tm-dots"></span></div>
+                <div class="tm-appbar">Jouw situatie</div>
+                <div class="tm-content">
+                  <div class="tm-qcard">
+                    <div class="tm-qtitle">Welke situatie is voor jou relevant?</div>
+                    <div class="tm-opt tm-opt-on"><span class="tm-cb tm-cb-on"></span><span class="tm-opt-label">Werknemer</span></div>
+                    <div class="tm-opt tm-opt-on"><span class="tm-cb tm-cb-on"></span><span class="tm-opt-label">Spaarrekening met interesten</span></div>
+                    <div class="tm-opt"><span class="tm-cb"></span><span class="tm-opt-label">Pensioensparen</span></div>
+                    <div class="tm-opt tm-opt-disabled"><span class="tm-cb"></span><span class="tm-opt-label">Zelfstandige of bijberoep</span></div>
+                    <div class="tm-opt tm-opt-disabled"><span class="tm-cb"></span><span class="tm-opt-label">Buitenlandse elementen</span></div>
                   </div>
-                  <div class="progress"><div class="progress-bar"></div></div>
-                  <div class="progress-label">Jouw situatie · stap 3</div>
-                </div>
-
-                <div class="app-body">
-                  <p class="app-question">Heb je rente ontvangen op een spaarrekening?</p>
-                  <p class="app-help">Kies wat voor jou van toepassing is.</p>
-
-                  <div class="app-option selected">
-                    <span>Ja, op een Belgische rekening</span>
-                    <span class="app-check"></span>
-                  </div>
-
-                  <div class="app-option">
-                    <span>Ja, op een buitenlandse rekening</span>
-                    <span class="app-check"></span>
-                  </div>
-
-                  <div class="app-option">
-                    <span>Nee</span>
-                    <span class="app-check"></span>
-                  </div>
-
-                  <div class="app-next">Volgende</div>
                 </div>
               </div>
             </div>
 
-            <div class="float-card">
-              <span class="float-label">Voorbeeld</span>
-              <p class="float-title">Relevante code gevonden</p>
-              <p class="float-text">Spaarrente · wordt getoond in je overzicht</p>
+            <!-- Voorste scherm: resultaat -->
+            <div class="tm-phone tm-phone-front">
+              <div class="tm-screen">
+                <div class="tm-status"><span>12:30</span><span class="tm-dots"></span></div>
+                <div class="tm-appbar">Resultaat</div>
+                <div class="tm-content">
+
+                  <div class="tm-section">
+                    <div class="tm-section-title">Inkomsten</div>
+                    <div class="tm-rows">
+
+                      <div class="tm-row">
+                        <div class="tm-row-main">
+                          <svg class="tm-ic"><use href="#tm-i-info"/></svg>
+                          <div class="tm-row-text">
+                            <div class="tm-desc">Loon uit je job</div>
+                            <div class="tm-short">Werknemer</div>
+                          </div>
+                          <div class="tm-row-right">
+                            <div class="tm-amount">Relevant <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                            <div class="tm-chip">1250 <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                          </div>
+                          <svg class="tm-ic"><use href="#tm-i-less"/></svg>
+                        </div>
+                        <div class="tm-expand">
+                          <div class="tm-official">Vak IV – Bezoldigingen</div>
+                          <div class="tm-extra">Het totale brutoloon van je loonfiche 281.10.</div>
+                        </div>
+                      </div>
+
+                      <div class="tm-row">
+                        <div class="tm-row-main">
+                          <svg class="tm-ic"><use href="#tm-i-info"/></svg>
+                          <div class="tm-row-text">
+                            <div class="tm-desc">Ingehouden bedrijfsvoorheffing</div>
+                            <div class="tm-short">Van je loonfiche</div>
+                          </div>
+                          <div class="tm-row-right">
+                            <div class="tm-amount">Relevant <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                            <div class="tm-chip">1286 <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                          </div>
+                          <svg class="tm-ic"><use href="#tm-i-more"/></svg>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="tm-section">
+                    <div class="tm-section-title">Spaargeld</div>
+                    <div class="tm-rows">
+                      <div class="tm-row">
+                        <div class="tm-row-main">
+                          <svg class="tm-ic"><use href="#tm-i-info"/></svg>
+                          <div class="tm-row-text">
+                            <div class="tm-desc">Rente op je spaarrekening</div>
+                            <div class="tm-short">Belgische spaardeposito's</div>
+                          </div>
+                          <div class="tm-row-right">
+                            <div class="tm-amount">Relevant <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                            <div class="tm-chip">1151 <svg class="tm-ic tm-ic-sm"><use href="#tm-i-copy"/></svg></div>
+                          </div>
+                          <svg class="tm-ic"><use href="#tm-i-more"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
             </div>
+
+            <div class="tm-caption">Voorbeeldweergave van de app</div>
           </div>
         </div>
 
@@ -838,7 +924,7 @@
 
           <p class="form-intro">
             Heb je een Android-toestel? Meld je aan als tester via het formulier hieronder.
-            Heb je een iPhone? Zet je dan op de <a href="#iphone" style="color: var(--blue); font-weight: 600; text-decoration: none;">iPhone-wachtlijst</a>.
+            Heb je een iPhone? Zet je dan op de <a href="#iphone">iPhone-wachtlijst</a>.
           </p>
 
           <iframe
