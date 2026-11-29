@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tax Master — Android Beta</title>
   <meta name="description" content="Tax Master helpt je geen relevante Belgische belastingcodes te missen bij je personenbelasting. Android-beta, beperkt aantal testers." />
+  <link rel="canonical" href="https://agventures20.github.io/taxmaster/betapage.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tax Master — Android Beta" />
+  <meta property="og:description" content="Mis geen relevante belastingcodes bij je Belgische personenbelasting. Android-beta, beperkt aantal testers." />
+  <meta property="og:url" content="https://agventures20.github.io/taxmaster/betapage.html" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* ============ HUISSTIJL (hier pas je kleuren aan) ============ */
     :root {
       --blue: #0052CC;
       --blue-dark: #003A99;
+      --blue-soft: rgba(0, 82, 204, 0.08);
       --teal: #00B8A9;
       --ink: #1F2933;
       --muted: #5B6472;
@@ -22,15 +30,9 @@
       --border: #E3E8EF;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -47,6 +49,7 @@
       padding: 0 20px;
     }
 
+    /* ============ HEADER ============ */
     .header {
       position: sticky;
       top: 0;
@@ -69,6 +72,7 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
+      color: var(--ink);
     }
 
     .brand-mark {
@@ -93,7 +97,6 @@
     .header-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       background: var(--blue);
       color: var(--white);
       text-decoration: none;
@@ -104,12 +107,10 @@
       transition: background 0.2s ease;
     }
 
-    .header-cta:hover {
-      background: var(--blue-dark);
-    }
+    .header-cta:hover { background: var(--blue-dark); }
 
+    /* ============ HERO ============ */
     .hero {
-      position: relative;
       padding: 72px 0 56px;
       background:
         radial-gradient(900px 420px at 85% -10%, rgba(0, 184, 169, 0.13), transparent 60%),
@@ -128,7 +129,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 82, 204, 0.08);
+      background: var(--blue-soft);
       color: var(--blue);
       border: 1px solid rgba(0, 82, 204, 0.18);
       padding: 7px 13px;
@@ -152,6 +153,8 @@
       font-weight: 800;
     }
 
+    .accent { color: var(--blue); }
+
     .hero-sub {
       margin: 0 0 26px;
       font-size: 18px;
@@ -169,10 +172,8 @@
     .button-primary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       background: var(--blue);
       color: var(--white);
-      border: none;
       text-decoration: none;
       font-weight: 700;
       font-size: 16px;
@@ -190,7 +191,6 @@
     .button-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       background: var(--white);
       color: var(--blue);
       border: 1.5px solid rgba(0, 82, 204, 0.25);
@@ -211,89 +211,195 @@
       font-size: 13px;
       color: var(--muted);
       max-width: 480px;
+      margin: 0;
     }
 
-    .phone-card {
-      background: linear-gradient(160deg, #FFFFFF, #F2F6FB);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 18px;
-      box-shadow: 0 24px 70px rgba(15, 32, 60, 0.13);
+    /* ============ MOCKUP ============
+       Makkelijk aan te passen:
+       - Tekst: pas de tekst in <!-- MOCKUP --> aan.
+       - Echte screenshot: zie de uitleg bij .phone-screen in de HTML.
+    */
+    .mockup-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 10px;
+    }
+
+    .phone {
+      position: relative;
+      width: 290px;
+      border-radius: 40px;
+      padding: 11px;
+      background: #0F1B2D;
+      box-shadow: 0 30px 80px rgba(15, 32, 60, 0.28);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 20px;
+      background: #0F1B2D;
+      border-radius: 0 0 14px 14px;
+      z-index: 3;
     }
 
     .phone-screen {
+      position: relative;
       background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 30px;
+      overflow: hidden;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
     }
 
-    .phone-top {
+    .screen-shot {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .app-top {
+      padding: 34px 18px 14px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white);
+    }
+
+    .app-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .phone-title {
       font-weight: 750;
-      font-size: 16px;
+      font-size: 15px;
+      margin-bottom: 12px;
     }
 
-    .phone-badge {
-      font-size: 11px;
+    .app-beta {
+      font-size: 10px;
       font-weight: 700;
-      color: var(--blue);
-      background: rgba(0, 82, 204, 0.08);
-      padding: 5px 9px;
-      border-radius: 999px;
-    }
-
-    .mock-row {
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      background: var(--surface);
-    }
-
-    .mock-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .mock-value {
-      font-weight: 650;
-      font-size: 14px;
-    }
-
-    .mock-code {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(0, 82, 204, 0.06);
-      border: 1px solid rgba(0, 82, 204, 0.16);
-      border-radius: 13px;
-      padding: 13px 14px;
-    }
-
-    .mock-code strong {
-      font-size: 14px;
-    }
-
-    .mock-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--teal);
-      background: rgba(0, 184, 169, 0.12);
+      background: rgba(255, 255, 255, 0.2);
       padding: 4px 8px;
       border-radius: 999px;
     }
 
+    .progress {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 55%;
+      background: var(--white);
+      border-radius: 999px;
+    }
+
+    .progress-label {
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .app-body {
+      padding: 20px 18px;
+      flex: 1;
+    }
+
+    .app-question {
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin: 0 0 6px;
+    }
+
+    .app-help {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .app-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--white);
+    }
+
+    .app-option.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .app-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+    }
+
+    .app-option.selected .app-check {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 3px var(--white);
+    }
+
+    .app-next {
+      margin-top: 14px;
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px;
+      border-radius: 14px;
+    }
+
+    .float-card {
+      position: absolute;
+      left: -30px;
+      bottom: 46px;
+      width: 220px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: 0 18px 44px rgba(15, 32, 60, 0.16);
+      z-index: 4;
+    }
+
+    .float-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #008C80;
+      background: rgba(0, 184, 169, 0.12);
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .float-title { font-size: 14px; font-weight: 750; margin: 0 0 3px; }
+    .float-text { font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* ============ ANDROID BANNER ============ */
     .android-banner {
-      margin-top: 34px;
+      margin-top: 40px;
       background: var(--white);
       border: 1px solid rgba(0, 82, 204, 0.2);
       border-left: 5px solid var(--blue);
@@ -316,30 +422,13 @@
       font-size: 20px;
     }
 
-    .android-title {
-      margin: 0 0 4px;
-      font-weight: 750;
-      font-size: 16px;
-    }
+    .android-title { margin: 0 0 4px; font-weight: 750; font-size: 16px; }
+    .android-text { margin: 0; color: var(--muted); font-size: 14px; }
 
-    .android-text {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .section {
-      padding: 68px 0;
-    }
-
-    .section-alt {
-      background: var(--surface);
-    }
-
-    .section-head {
-      max-width: 660px;
-      margin-bottom: 34px;
-    }
+    /* ============ SECTIES ============ */
+    .section { padding: 68px 0; }
+    .section-alt { background: var(--surface); }
+    .section-head { max-width: 660px; margin-bottom: 34px; }
 
     .eyebrow {
       color: var(--blue);
@@ -358,11 +447,7 @@
       font-weight: 800;
     }
 
-    .section-sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-    }
+    .section-sub { margin: 0; color: var(--muted); font-size: 17px; }
 
     .feature-grid {
       display: grid;
@@ -382,25 +467,17 @@
       width: 44px;
       height: 44px;
       border-radius: 13px;
-      background: rgba(0, 82, 204, 0.08);
+      background: var(--blue-soft);
       display: grid;
       place-items: center;
       font-size: 20px;
       margin-bottom: 16px;
     }
 
-    .feature h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 750;
-    }
+    .feature h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
 
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
+    /* ============ FORMULIER ============ */
     .beta-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -414,18 +491,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .beta-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
 
     .android-only {
-      flex: 0 0 auto;
       background: var(--blue);
       color: var(--white);
       font-size: 12px;
@@ -435,64 +512,21 @@
       white-space: nowrap;
     }
 
+    .form-intro { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+
     .tally-frame {
       width: 100%;
-      min-height: 640px;
+      min-height: 200px;
       border: none;
       border-radius: 16px;
       background: var(--white);
     }
 
-    .form-note {
-      margin: 14px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .form-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .form-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .form-note a:hover { text-decoration: underline; }
 
-    .iphone-card {
-      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
-      color: var(--white);
-      border-radius: 26px;
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .iphone-title {
-      margin: 0 0 10px;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
-
-    .iphone-text {
-      margin: 0 0 18px;
-      color: rgba(255, 255, 255, 0.82);
-      max-width: 520px;
-    }
-
-    .iphone-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .iphone-frame {
-      width: 100%;
-      height: 180px;
-      border: none;
-      border-radius: 14px;
-      background: transparent;
-    }
-
-    .iphone-note {
-      margin: 12px 0 0;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
+    /* ============ FOUNDING TESTER ============ */
     .incentive-card {
       background: var(--white);
       border: 1px solid rgba(0, 82, 204, 0.18);
@@ -508,10 +542,7 @@
       letter-spacing: -0.6px;
     }
 
-    .incentive-sub {
-      margin: 0 0 22px;
-      color: var(--muted);
-    }
+    .incentive-sub { margin: 0 0 22px; color: var(--muted); }
 
     .perk-list {
       display: grid;
@@ -544,16 +575,11 @@
       flex: 0 0 auto;
     }
 
-    .perk strong {
-      display: block;
-      font-size: 15px;
-    }
+    .perk strong { display: block; font-size: 15px; }
+    .perk span { font-size: 13px; color: var(--muted); }
+    .incentive-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
 
-    .perk span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
+    /* ============ FOOTER ============ */
     .footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -568,17 +594,8 @@
       flex-wrap: wrap;
     }
 
-    .footer-text {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .footer-text { font-size: 13px; color: var(--muted); margin: 0; max-width: 520px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
     .footer-links a {
       color: var(--blue);
@@ -587,31 +604,16 @@
       font-weight: 600;
     }
 
+    .footer-links a:hover { text-decoration: underline; }
+
     @media (max-width: 900px) {
-      .hero {
-        padding: 52px 0 44px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .iphone-card {
-        grid-template-columns: 1fr;
-      }
-
-      .perk-list {
-        grid-template-columns: 1fr;
-      }
-
-      .header-cta {
-        display: none;
-      }
+      .hero { padding: 52px 0 44px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .perk-list { grid-template-columns: 1fr; }
+      .header-cta { display: none; }
+      .float-card { left: 50%; transform: translateX(-50%); bottom: -14px; }
+      .mockup-wrap { padding-bottom: 36px; }
     }
   </style>
 </head>
@@ -623,14 +625,12 @@
         <div class="brand-mark">TM</div>
         <div class="brand-name">Tax Master</div>
       </a>
-
-      <a class="header-cta" href="#beta">
-        Vraag vroege toegang
-      </a>
+      <a class="header-cta" href="#beta">Vraag vroege toegang</a>
     </div>
   </header>
 
   <main id="top">
+    <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
@@ -643,7 +643,7 @@
             <h1>
               Mis geen relevante<br />
               belastingcodes bij je<br />
-              <span style="color: var(--blue);">personenbelasting.</span>
+              <span class="accent">personenbelasting.</span>
             </h1>
 
             <p class="hero-sub">
@@ -652,13 +652,8 @@
             </p>
 
             <div class="hero-actions">
-              <a class="button-primary" href="#beta">
-                Vraag Android-toegang
-              </a>
-
-              <a class="button-secondary" href="#iphone">
-                iPhone-wachtlijst
-              </a>
+              <a class="button-primary" href="#beta">Vraag Android-toegang</a>
+              <a class="button-secondary" href="#features">Wat doet de app?</a>
             </div>
 
             <p class="hero-note">
@@ -667,35 +662,53 @@
             </p>
           </div>
 
-          <div class="phone-card">
-            <div class="phone-screen">
-              <div class="phone-top">
-                <div class="phone-title">Jouw situatie</div>
-                <div class="phone-badge">Beta</div>
-              </div>
-
-              <div class="mock-row">
-                <div class="mock-label">Burgerlijke staat</div>
-                <div class="mock-value">Ongehuwd</div>
-              </div>
-
-              <div class="mock-row">
-                <div class="mock-label">Inkomen</div>
-                <div class="mock-value">Werknemer</div>
-              </div>
-
-              <div class="mock-row">
-                <div class="mock-label">Financiële situatie</div>
-                <div class="mock-value">Beleggingen · Spaarrente</div>
-              </div>
-
-              <div class="mock-code">
-                <div>
-                  <strong>Relevante codes gevonden</strong>
-                  <div class="mock-label">Voor jouw situatie</div>
+          <!-- ============ MOCKUP ============
+               OPTIE A (nu actief): de getekende mockup hieronder, pas gewoon de tekst aan.
+               OPTIE B (echte screenshot): verwijder alles binnen <div class="phone-screen">
+               en zet daar enkel dit in:
+               <img class="screen-shot" src="screenshot.png" alt="Tax Master app" />
+               Upload screenshot.png naar dezelfde map in je repo.
+          -->
+          <div class="mockup-wrap">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="app-top">
+                  <div class="app-title">
+                    <span>Tax Master</span>
+                    <span class="app-beta">BETA</span>
+                  </div>
+                  <div class="progress"><div class="progress-bar"></div></div>
+                  <div class="progress-label">Jouw situatie · stap 3</div>
                 </div>
-                <div class="mock-tag">Overzicht</div>
+
+                <div class="app-body">
+                  <p class="app-question">Heb je rente ontvangen op een spaarrekening?</p>
+                  <p class="app-help">Kies wat voor jou van toepassing is.</p>
+
+                  <div class="app-option selected">
+                    <span>Ja, op een Belgische rekening</span>
+                    <span class="app-check"></span>
+                  </div>
+
+                  <div class="app-option">
+                    <span>Ja, op een buitenlandse rekening</span>
+                    <span class="app-check"></span>
+                  </div>
+
+                  <div class="app-option">
+                    <span>Nee</span>
+                    <span class="app-check"></span>
+                  </div>
+
+                  <div class="app-next">Volgende</div>
+                </div>
               </div>
+            </div>
+
+            <div class="float-card">
+              <span class="float-label">Voorbeeld</span>
+              <p class="float-title">Relevante code gevonden</p>
+              <p class="float-text">Spaarrente · wordt getoond in je overzicht</p>
             </div>
           </div>
         </div>
@@ -705,15 +718,16 @@
           <div>
             <p class="android-title">Deze beta is momenteel alleen beschikbaar voor Android</p>
             <p class="android-text">
-              Tax Master is nog niet beschikbaar voor iPhone. Heb je een iPhone?
-              Laat hieronder je e-mail achter en je komt op de iOS-wachtlijst.
+              Heb je een iPhone? Kies dat in het formulier en laat je e-mailadres achter.
+              Dan laten we het weten zodra de iOS-versie beschikbaar is.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <!-- ================= FEATURES ================= -->
+    <section class="section section-alt" id="features">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Wat Tax Master doet</div>
@@ -727,91 +741,62 @@
           <div class="feature">
             <div class="feature-icon">🧭</div>
             <h3>Code-ontdekking</h3>
-            <p>
-              Ontdek welke Belgische belastingcodes mogelijk relevant zijn op basis van jouw antwoorden.
-            </p>
+            <p>Ontdek welke Belgische belastingcodes mogelijk relevant zijn op basis van jouw antwoorden.</p>
           </div>
 
           <div class="feature">
             <div class="feature-icon">🧾</div>
             <h3>Duidelijk overzicht</h3>
-            <p>
-              Zie een overzicht van relevante codes, zonder dat je zelf door alle fiscale rubrieken moet zoeken.
-            </p>
+            <p>Zie een overzicht van relevante codes, zonder dat je zelf door alle fiscale rubrieken moet zoeken.</p>
           </div>
 
           <div class="feature">
             <div class="feature-icon">🔒</div>
             <h3>Privacy-first</h3>
-            <p>
-              Je fiscale antwoorden blijven lokaal op je toestel. Feedback is optioneel en wordt niet aan je naam gekoppeld.
-            </p>
+            <p>Je fiscale antwoorden blijven lokaal op je toestel. Feedback is optioneel en wordt niet aan je naam gekoppeld.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ================= FORMULIER ================= -->
     <section class="section" id="beta">
       <div class="container">
         <div class="beta-card">
           <div class="beta-head">
             <h2 class="beta-title">Vraag vroege toegang</h2>
-            <div class="android-only">Android only</div>
+            <span class="android-only">Android-beta</span>
           </div>
 
-          <p class="section-sub" style="margin-bottom: 18px;">
-            Vul het formulier in om mee te doen aan de Android-beta.
-            Als je een iPhone hebt, gebruik dan de iPhone-wachtlijst hieronder.
+          <p class="form-intro">
+            Kies in het formulier of je Android of iPhone hebt. Android-gebruikers kunnen zich aanmelden als tester,
+            iPhone-gebruikers komen op de wachtlijst.
           </p>
-<iframe
-  class="tally-frame"
-  data-tally-src="https://tally.so/embed/6DNVVJ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-  loading="lazy"
-  width="100%"
-  height="200"
-  frameborder="0"
-  marginheight="0"
-  marginwidth="0"
-  title="Tax Master Android-beta">
-</iframe>
+
+          <iframe
+            class="tally-frame"
+            data-tally-src="https://tally.so/embed/6DNVVJ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            loading="lazy"
+            width="100%"
+            height="200"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Tax Master Android-beta">
+          </iframe>
 
           <p class="form-note">
-            Door je aan te melden help je Tax Master verbeteren. Feedback is optioneel en wordt niet aan je naam gekoppeld.
+            Het formulier laadt niet?
+            <a href="https://tally.so/r/6DNVVJ" target="_blank" rel="noopener">Open het hier</a>.
+            Lees ook ons
+            <a href="https://agventures20.github.io/taxmaster/privacy.html">privacybeleid</a>.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="iphone">
-      <div class="container">
-        <div class="iphone-card">
-          <div>
-            <h2 class="iphone-title">iPhone-gebruiker?</h2>
-            <p class="iphone-text">
-              Tax Master is momenteel alleen beschikbaar voor Android.
-              Laat je e-mail achter en ontvang een bericht zodra de iOS-versie beschikbaar is.
-            </p>
-
-            <div class="iphone-form">
-              <iframe
-                class="iphone-frame"
-                src="https://tally.so/embed/JOUW_IPHONE_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-                loading="lazy"
-                title="Tax Master iPhone-wachtlijst">
-              </iframe>
-            </div>
-
-            <p class="iphone-note">
-              We sturen je enkel een update wanneer de iOS-versie beschikbaar is.
-            </p>
-          </div>
-
-          <div style="font-size: 44px;">📱</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <!-- ================= FOUNDING TESTER ================= -->
+    <section class="section section-alt">
       <div class="container">
         <div class="incentive-card">
           <h2 class="incentive-title">Word Founding Tester</h2>
@@ -852,11 +837,17 @@
               </div>
             </li>
           </ul>
+
+          <p class="incentive-note">
+            Voorbehouden aan actieve testers die de app uitproberen en feedback geven.
+            Premium start bij de publieke lancering van de betaalde functies.
+          </p>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="container footer-inner">
       <p class="footer-text">
@@ -864,11 +855,30 @@
       </p>
 
       <div class="footer-links">
-        <a href="/privacy.html">Privacybeleid</a>
-        <a href="/terms.html">Gebruiksvoorwaarden</a>
+        <a href="https://agventures20.github.io/taxmaster/privacy.html">Privacybeleid</a>
+        <a href="https://agventures20.github.io/taxmaster/gebruikersvoorwaarden.html">Gebruiksvoorwaarden</a>
+        <a href="https://agventures20.github.io/taxmaster/faq.html">FAQ</a>
         <a href="mailto:contact.illimanistudio@gmail.com">Contact</a>
       </div>
     </div>
   </footer>
+
+  <!-- Tally embed loader -->
+  <script>
+    var d = document, w = "https://tally.so/widgets/embed.js",
+    v = function () {
+      "undefined" != typeof Tally
+        ? Tally.loadEmbeds()
+        : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
+            e.src = e.dataset.tallySrc;
+          });
+    };
+    if ("undefined" != typeof Tally) v();
+    else if (d.querySelector('script[src="' + w + '"]') == null) {
+      var s = d.createElement("script");
+      s.src = w; s.onload = v; s.onerror = v;
+      d.body.appendChild(s);
+    }
+  </script>
 </body>
 </html>
