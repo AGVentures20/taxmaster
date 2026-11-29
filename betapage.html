@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tax Master — Android Beta</title>
-  <meta name="description" content="Tax Master helpt je geen relevante Belgische belastingcodes te missen bij je personenbelasting. Android-beta, beperkt aantal testers." />
+  <meta name="description" content="Tax Master helpt je geen relevante Belgische belastingcodes te missen bij je personenbelasting. Android-beta, beperkt aantal testers. iPhone-wachtlijst beschikbaar." />
   <link rel="canonical" href="https://agventures20.github.io/taxmaster/betapage.html" />
 
   <meta property="og:type" content="website" />
@@ -217,13 +217,13 @@
     /* ============ MOCKUP ============
        Makkelijk aan te passen:
        - Tekst: pas de tekst in <!-- MOCKUP --> aan.
-       - Echte screenshot: zie de uitleg bij .phone-screen in de HTML.
+       - Echte screenshot: zie de uitleg in de HTML bij de mockup.
     */
     .mockup-wrap {
       position: relative;
       display: flex;
       justify-content: center;
-      padding: 10px 0 10px;
+      padding: 10px 0;
     }
 
     .phone {
@@ -424,6 +424,8 @@
 
     .android-title { margin: 0 0 4px; font-weight: 750; font-size: 16px; }
     .android-text { margin: 0; color: var(--muted); font-size: 14px; }
+    .android-text a { color: var(--blue); font-weight: 650; text-decoration: none; }
+    .android-text a:hover { text-decoration: underline; }
 
     /* ============ SECTIES ============ */
     .section { padding: 68px 0; }
@@ -477,7 +479,7 @@
     .feature h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; }
     .feature p { margin: 0; color: var(--muted); font-size: 15px; }
 
-    /* ============ FORMULIER ============ */
+    /* ============ ANDROID FORMULIER ============ */
     .beta-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -525,6 +527,70 @@
     .form-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
     .form-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
     .form-note a:hover { text-decoration: underline; }
+
+    /* ============ IPHONE WACHTLIJST ============ */
+    .iphone-card {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: var(--white);
+      border-radius: 26px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 22px 60px rgba(0, 58, 153, 0.25);
+    }
+
+    .iphone-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .iphone-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.15;
+    }
+
+    .iphone-text {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 16px;
+      max-width: 440px;
+    }
+
+    .iphone-form-box {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+    }
+
+    .iphone-frame {
+      width: 100%;
+      min-height: 200px;
+      border: none;
+      background: transparent;
+      display: block;
+    }
+
+    .iphone-note {
+      margin: 8px 4px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .iphone-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .iphone-note a:hover { text-decoration: underline; }
 
     /* ============ FOUNDING TESTER ============ */
     .incentive-card {
@@ -611,6 +677,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
       .feature-grid { grid-template-columns: 1fr; }
       .perk-list { grid-template-columns: 1fr; }
+      .iphone-card { grid-template-columns: 1fr; padding: 24px; }
       .header-cta { display: none; }
       .float-card { left: 50%; transform: translateX(-50%); bottom: -14px; }
       .mockup-wrap { padding-bottom: 36px; }
@@ -653,7 +720,7 @@
 
             <div class="hero-actions">
               <a class="button-primary" href="#beta">Vraag Android-toegang</a>
-              <a class="button-secondary" href="#features">Wat doet de app?</a>
+              <a class="button-secondary" href="#iphone">iPhone-wachtlijst</a>
             </div>
 
             <p class="hero-note">
@@ -718,8 +785,9 @@
           <div>
             <p class="android-title">Deze beta is momenteel alleen beschikbaar voor Android</p>
             <p class="android-text">
-              Heb je een iPhone? Kies dat in het formulier en laat je e-mailadres achter.
-              Dan laten we het weten zodra de iOS-versie beschikbaar is.
+              Heb je een iPhone? Geen probleem:
+              <a href="#iphone">zet je op de iPhone-wachtlijst</a>
+              en we laten het weten zodra de iOS-versie beschikbaar is.
             </p>
           </div>
         </div>
@@ -759,7 +827,7 @@
       </div>
     </section>
 
-    <!-- ================= FORMULIER ================= -->
+    <!-- ================= ANDROID FORMULIER ================= -->
     <section class="section" id="beta">
       <div class="container">
         <div class="beta-card">
@@ -769,8 +837,8 @@
           </div>
 
           <p class="form-intro">
-            Kies in het formulier of je Android of iPhone hebt. Android-gebruikers kunnen zich aanmelden als tester,
-            iPhone-gebruikers komen op de wachtlijst.
+            Heb je een Android-toestel? Meld je aan als tester via het formulier hieronder.
+            Heb je een iPhone? Zet je dan op de <a href="#iphone" style="color: var(--blue); font-weight: 600; text-decoration: none;">iPhone-wachtlijst</a>.
           </p>
 
           <iframe
@@ -795,8 +863,42 @@
       </div>
     </section>
 
+    <!-- ================= IPHONE WACHTLIJST ================= -->
+    <section class="section section-alt" id="iphone">
+      <div class="container">
+        <div class="iphone-card">
+          <div>
+            <span class="iphone-badge">iOS · binnenkort</span>
+            <h2 class="iphone-title">Heb je een iPhone? Zet je op de wachtlijst.</h2>
+            <p class="iphone-text">
+              Tax Master is momenteel alleen beschikbaar voor Android.
+              Laat je e-mailadres achter en we laten het je weten zodra de iOS-versie beschikbaar is.
+            </p>
+          </div>
+
+          <div class="iphone-form-box">
+            <iframe
+              class="iphone-frame"
+              data-tally-src="https://tally.so/embed/peOZYV?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+              loading="lazy"
+              width="100%"
+              height="361"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              title="Tax Master iOS-wachtlijst">
+            </iframe>
+            <p class="iphone-note">
+              Het formulier laadt niet?
+              <a href="https://tally.so/r/peOZYV" target="_blank" rel="noopener">Open het hier</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= FOUNDING TESTER ================= -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <div class="incentive-card">
           <h2 class="incentive-title">Word Founding Tester</h2>
@@ -863,7 +965,7 @@
     </div>
   </footer>
 
-  <!-- Tally embed loader -->
+  <!-- Tally embed loader (voor beide formulieren) -->
   <script>
     var d = document, w = "https://tally.so/widgets/embed.js",
     v = function () {
