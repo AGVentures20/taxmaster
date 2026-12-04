@@ -7,6 +7,8 @@
   <meta name="description" content="Tax Master helpt je geen relevante Belgische belastingcodes te missen bij je personenbelasting. Android-beta, beperkt aantal testers. iPhone-wachtlijst beschikbaar." />
   <link rel="canonical" href="https://agventures20.github.io/taxmaster/betapage.html" />
 
+  <meta name="theme-color" content="#0052CC" />
+
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tax Master — Android Beta" />
   <meta property="og:description" content="Mis geen relevante belastingcodes bij je Belgische personenbelasting. Android-beta, beperkt aantal testers." />
@@ -17,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ============ HUISSTIJL (hier pas je kleuren aan) ============ */
+    /* ============ HUISSTIJL ============ */
     :root {
       --blue: #0052CC;
       --blue-dark: #003A99;
@@ -30,9 +32,21 @@
       --border: #E3E8EF;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    html, body { margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
 
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -40,6 +54,16 @@
       background: var(--white);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg,
+    iframe {
+      max-width: 100%;
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -56,6 +80,7 @@
       z-index: 20;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -63,8 +88,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 12px;
+      padding: 12px 0;
+      min-height: 64px;
     }
 
     .brand {
@@ -73,11 +99,13 @@
       gap: 10px;
       text-decoration: none;
       color: var(--ink);
+      min-width: 0;
     }
 
     .brand-mark {
       width: 38px;
       height: 38px;
+      flex: 0 0 auto;
       border-radius: 11px;
       background: linear-gradient(135deg, var(--blue), var(--teal));
       color: var(--white);
@@ -92,22 +120,29 @@
       font-weight: 800;
       font-size: 18px;
       letter-spacing: -0.4px;
+      white-space: nowrap;
     }
 
     .header-cta {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       background: var(--blue);
       color: var(--white);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 650;
       font-size: 14px;
-      padding: 10px 16px;
+      padding: 11px 16px;
+      min-height: 44px;
       border-radius: 999px;
+      white-space: nowrap;
       transition: background 0.2s ease;
     }
 
-    .header-cta:hover { background: var(--blue-dark); }
+    .header-cta:hover,
+    .header-cta:focus-visible {
+      background: var(--blue-dark);
+    }
 
     /* ============ HERO ============ */
     .hero {
@@ -143,6 +178,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--teal);
+      flex: 0 0 auto;
     }
 
     h1 {
@@ -151,9 +187,12 @@
       line-height: 1.05;
       letter-spacing: -1.4px;
       font-weight: 800;
+      overflow-wrap: break-word;
     }
 
-    .accent { color: var(--blue); }
+    .accent {
+      color: var(--blue);
+    }
 
     .hero-sub {
       margin: 0 0 26px;
@@ -169,40 +208,42 @@
       margin-bottom: 18px;
     }
 
-    .button-primary {
+    .button-primary,
+    .button-secondary {
       display: inline-flex;
       align-items: center;
-      background: var(--blue);
-      color: var(--white);
+      justify-content: center;
+      min-height: 52px;
       text-decoration: none;
-      font-weight: 700;
       font-size: 16px;
-      padding: 15px 24px;
       border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(0, 82, 204, 0.22);
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .button-primary:hover {
+    .button-primary {
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      padding: 15px 24px;
+      box-shadow: 0 12px 28px rgba(0, 82, 204, 0.22);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
       background: var(--blue-dark);
       transform: translateY(-1px);
     }
 
     .button-secondary {
-      display: inline-flex;
-      align-items: center;
       background: var(--white);
       color: var(--blue);
       border: 1.5px solid rgba(0, 82, 204, 0.25);
-      text-decoration: none;
       font-weight: 650;
-      font-size: 16px;
       padding: 14px 22px;
-      border-radius: 14px;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .button-secondary:hover {
+    .button-secondary:hover,
+    .button-secondary:focus-visible {
       border-color: var(--blue);
       background: rgba(0, 82, 204, 0.04);
     }
@@ -214,7 +255,7 @@
       margin: 0;
     }
 
-    /* ============ MOCKUP (gebaseerd op het echte app-design) ============ */
+    /* ============ MOCKUP ============ */
     .tm-mock {
       position: relative;
       width: 100%;
@@ -232,7 +273,11 @@
       box-shadow: 0 30px 80px rgba(15, 32, 60, 0.30);
     }
 
-    .tm-phone-front { right: 0; top: 0; z-index: 2; }
+    .tm-phone-front {
+      right: 0;
+      top: 0;
+      z-index: 2;
+    }
 
     .tm-phone-back {
       left: 0;
@@ -282,10 +327,16 @@
       opacity: 0.55;
     }
 
-    .tm-appbar { padding: 8px 18px 12px; font-size: 18px; font-weight: 500; }
-    .tm-content { padding: 0 12px 16px; }
+    .tm-appbar {
+      padding: 8px 18px 12px;
+      font-size: 18px;
+      font-weight: 500;
+    }
 
-    /* Resultaatkaart */
+    .tm-content {
+      padding: 0 12px 16px;
+    }
+
     .tm-section {
       background: #FFFFFF;
       border: 1px solid rgba(116, 119, 127, 0.36);
@@ -300,8 +351,13 @@
       color: var(--blue);
     }
 
-    .tm-rows { padding: 0 8px; }
-    .tm-row + .tm-row { border-top: 1px solid rgba(116, 119, 127, 0.30); }
+    .tm-rows {
+      padding: 0 8px;
+    }
+
+    .tm-row + .tm-row {
+      border-top: 1px solid rgba(116, 119, 127, 0.30);
+    }
 
     .tm-row-main {
       display: flex;
@@ -310,9 +366,23 @@
       padding: 11px 2px;
     }
 
-    .tm-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: #5B6472; }
-    .tm-ic-sm { width: 12px; height: 12px; fill: currentColor; }
-    .tm-row-text { flex: 1; min-width: 0; }
+    .tm-ic {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      fill: #5B6472;
+    }
+
+    .tm-ic-sm {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .tm-row-text {
+      flex: 1;
+      min-width: 0;
+    }
 
     .tm-desc {
       font-size: 12.5px;
@@ -338,6 +408,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
+      flex: 0 0 auto;
     }
 
     .tm-amount {
@@ -349,7 +420,9 @@
       color: #1B1B1F;
     }
 
-    .tm-amount .tm-ic-sm { fill: #5B6472; }
+    .tm-amount .tm-ic-sm {
+      fill: #5B6472;
+    }
 
     .tm-chip {
       display: flex;
@@ -363,11 +436,22 @@
       padding: 4px 6px;
     }
 
-    .tm-expand { padding: 0 6px 12px 25px; }
-    .tm-official { font-size: 11px; font-weight: 600; }
-    .tm-extra { font-size: 10.5px; color: #5B6472; margin-top: 3px; line-height: 1.35; }
+    .tm-expand {
+      padding: 0 6px 12px 25px;
+    }
 
-    /* Meerkeuzevraag */
+    .tm-official {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tm-extra {
+      font-size: 10.5px;
+      color: #5B6472;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
     .tm-qcard {
       background: #FFFFFF;
       border: 1px solid rgba(116, 119, 127, 0.36);
@@ -375,7 +459,12 @@
       padding: 14px 14px 6px;
     }
 
-    .tm-qtitle { font-size: 15px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
+    .tm-qtitle {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
 
     .tm-opt {
       display: flex;
@@ -385,7 +474,9 @@
       padding: 6px 2px;
     }
 
-    .tm-opt + .tm-opt { border-top: 1px solid rgba(116, 119, 127, 0.38); }
+    .tm-opt + .tm-opt {
+      border-top: 1px solid rgba(116, 119, 127, 0.38);
+    }
 
     .tm-cb {
       position: relative;
@@ -396,7 +487,10 @@
       flex: 0 0 auto;
     }
 
-    .tm-cb-on { background: var(--blue); border-color: var(--blue); }
+    .tm-cb-on {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
 
     .tm-cb-on::after {
       content: "";
@@ -410,10 +504,23 @@
       transform: rotate(45deg);
     }
 
-    .tm-opt-label { font-size: 13px; color: #5B6472; }
-    .tm-opt-on .tm-opt-label { color: #1B1B1F; font-weight: 600; }
-    .tm-opt-disabled .tm-cb { border-color: rgba(91, 100, 114, 0.35); }
-    .tm-opt-disabled .tm-opt-label { color: rgba(91, 100, 114, 0.55); }
+    .tm-opt-label {
+      font-size: 13px;
+      color: #5B6472;
+    }
+
+    .tm-opt-on .tm-opt-label {
+      color: #1B1B1F;
+      font-weight: 600;
+    }
+
+    .tm-opt-disabled .tm-cb {
+      border-color: rgba(91, 100, 114, 0.35);
+    }
+
+    .tm-opt-disabled .tm-opt-label {
+      color: rgba(91, 100, 114, 0.55);
+    }
 
     .tm-caption {
       position: absolute;
@@ -450,15 +557,42 @@
       font-size: 20px;
     }
 
-    .android-title { margin: 0 0 4px; font-weight: 750; font-size: 16px; }
-    .android-text { margin: 0; color: var(--muted); font-size: 14px; }
-    .android-text a { color: var(--blue); font-weight: 650; text-decoration: none; }
-    .android-text a:hover { text-decoration: underline; }
+    .android-title {
+      margin: 0 0 4px;
+      font-weight: 750;
+      font-size: 16px;
+    }
+
+    .android-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .android-text a {
+      color: var(--blue);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .android-text a:hover,
+    .android-text a:focus-visible {
+      text-decoration: underline;
+    }
 
     /* ============ SECTIES ============ */
-    .section { padding: 68px 0; }
-    .section-alt { background: var(--surface); }
-    .section-head { max-width: 660px; margin-bottom: 34px; }
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
 
     .eyebrow {
       color: var(--blue);
@@ -475,9 +609,14 @@
       line-height: 1.15;
       letter-spacing: -0.8px;
       font-weight: 800;
+      overflow-wrap: break-word;
     }
 
-    .section-sub { margin: 0; color: var(--muted); font-size: 17px; }
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
 
     .feature-grid {
       display: grid;
@@ -504,8 +643,17 @@
       margin-bottom: 16px;
     }
 
-    .feature h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; }
-    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
 
     /* ============ ANDROID FORMULIER ============ */
     .beta-card {
@@ -542,21 +690,47 @@
       white-space: nowrap;
     }
 
-    .form-intro { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
-    .form-intro a { color: var(--blue); font-weight: 600; text-decoration: none; }
-    .form-intro a:hover { text-decoration: underline; }
+    .form-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .form-intro a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .form-intro a:hover,
+    .form-intro a:focus-visible {
+      text-decoration: underline;
+    }
 
     .tally-frame {
       width: 100%;
-      min-height: 200px;
+      min-height: 360px;
       border: none;
       border-radius: 16px;
       background: var(--white);
     }
 
-    .form-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
-    .form-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
-    .form-note a:hover { text-decoration: underline; }
+    .form-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-note a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .form-note a:hover,
+    .form-note a:focus-visible {
+      text-decoration: underline;
+    }
 
     /* ============ IPHONE WACHTLIJST ============ */
     .iphone-card {
@@ -588,6 +762,7 @@
       font-weight: 800;
       letter-spacing: -0.7px;
       line-height: 1.15;
+      overflow-wrap: break-word;
     }
 
     .iphone-text {
@@ -607,15 +782,28 @@
 
     .iphone-frame {
       width: 100%;
-      min-height: 200px;
+      min-height: 320px;
       border: none;
       background: transparent;
       display: block;
     }
 
-    .iphone-note { margin: 8px 4px 0; font-size: 12px; color: var(--muted); }
-    .iphone-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
-    .iphone-note a:hover { text-decoration: underline; }
+    .iphone-note {
+      margin: 8px 4px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .iphone-note a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .iphone-note a:hover,
+    .iphone-note a:focus-visible {
+      text-decoration: underline;
+    }
 
     /* ============ FOUNDING TESTER ============ */
     .incentive-card {
@@ -633,7 +821,10 @@
       letter-spacing: -0.6px;
     }
 
-    .incentive-sub { margin: 0 0 22px; color: var(--muted); }
+    .incentive-sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
 
     .perk-list {
       display: grid;
@@ -666,9 +857,21 @@
       flex: 0 0 auto;
     }
 
-    .perk strong { display: block; font-size: 15px; }
-    .perk span { font-size: 13px; color: var(--muted); }
-    .incentive-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+    .perk strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .perk span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .incentive-note {
+      margin: 16px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
     /* ============ FOOTER ============ */
     .footer {
@@ -685,30 +888,421 @@
       flex-wrap: wrap;
     }
 
-    .footer-text { font-size: 13px; color: var(--muted); margin: 0; max-width: 520px; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 520px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
 
     .footer-links a {
       color: var(--blue);
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .footer-links a:hover { text-decoration: underline; }
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+    }
 
-    /* ============ RESPONSIVE ============ */
+    /* ============ RESPONSIVE: TABLET ============ */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        gap: 34px;
+      }
+
+      .tm-mock {
+        max-width: 420px;
+        height: 570px;
+      }
+
+      .tm-phone {
+        width: 252px;
+      }
+
+      .tm-screen {
+        min-height: 520px;
+      }
+    }
+
+    /* ============ RESPONSIVE: MOBIEL / TABLET PORTRET ============ */
     @media (max-width: 900px) {
-      .hero { padding: 52px 0 44px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .perk-list { grid-template-columns: 1fr; }
-      .iphone-card { grid-template-columns: 1fr; padding: 24px; }
-      .header-cta { display: none; }
+      .container {
+        padding: 0 18px;
+      }
 
-      .tm-mock { height: auto; max-width: 300px; padding-bottom: 26px; }
-      .tm-phone-back { display: none; }
-      .tm-phone-front { position: relative; }
+      .header-inner {
+        padding: 10px 0;
+        min-height: 60px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .header-cta {
+        font-size: 13px;
+        padding: 10px 14px;
+        min-height: 42px;
+      }
+
+      .hero {
+        padding: 44px 0 40px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-sub {
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .button-primary,
+      .button-secondary {
+        width: 100%;
+      }
+
+      .android-banner {
+        margin-top: 30px;
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .android-title {
+        font-size: 15px;
+      }
+
+      .android-text {
+        font-size: 13.5px;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .perk-list {
+        grid-template-columns: 1fr;
+      }
+
+      .iphone-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 22px;
+      }
+
+      .beta-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .incentive-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .tally-frame {
+        min-height: 400px;
+      }
+
+      .iphone-frame {
+        min-height: 340px;
+      }
+
+      /* Compacte mockup op mobiel */
+      .tm-mock {
+        max-width: 280px;
+        height: auto;
+        margin: 0 auto;
+        padding-bottom: 22px;
+      }
+
+      .tm-phone {
+        width: min(100%, 250px);
+        border-radius: 34px;
+        padding: 8px;
+      }
+
+      .tm-phone-back {
+        display: none;
+      }
+
+      .tm-phone-front {
+        position: relative;
+        top: 0;
+        right: 0;
+      }
+
+      .tm-screen {
+        min-height: 500px;
+        border-radius: 27px;
+      }
+
+      .tm-appbar {
+        font-size: 16px;
+      }
+
+      .tm-caption {
+        position: static;
+        margin-top: 10px;
+      }
+    }
+
+    /* ============ RESPONSIVE: KLEINE GSM ============ */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        gap: 10px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .header-cta {
+        font-size: 12.5px;
+        padding: 9px 12px;
+      }
+
+      .hero {
+        padding: 36px 0 32px;
+      }
+
+      .pill {
+        font-size: 12px;
+        padding: 6px 11px;
+      }
+
+      h1 {
+        font-size: clamp(30px, 9.5vw, 38px);
+        letter-spacing: -1px;
+        margin: 16px 0 14px;
+      }
+
+      .hero-sub {
+        font-size: 16px;
+        margin-bottom: 22px;
+      }
+
+      .hero-note {
+        font-size: 12.5px;
+      }
+
+      .android-banner {
+        margin-top: 26px;
+        border-radius: 14px;
+      }
+
+      .android-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
+
+      .android-title {
+        font-size: 14.5px;
+      }
+
+      .android-text {
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      h2 {
+        font-size: clamp(24px, 7.5vw, 30px);
+        letter-spacing: -0.6px;
+      }
+
+      .section-sub {
+        font-size: 15.5px;
+      }
+
+      .feature {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .feature h3 {
+        font-size: 17px;
+      }
+
+      .feature p {
+        font-size: 14.5px;
+      }
+
+      .beta-card,
+      .incentive-card {
+        padding: 20px 16px;
+      }
+
+      .beta-title {
+        font-size: 21px;
+      }
+
+      .form-intro {
+        font-size: 15px;
+      }
+
+      .tally-frame {
+        min-height: 430px;
+      }
+
+      .iphone-card {
+        padding: 22px 16px;
+        border-radius: 22px;
+      }
+
+      .iphone-title {
+        font-size: clamp(22px, 7vw, 27px);
+      }
+
+      .iphone-text {
+        font-size: 15px;
+      }
+
+      .iphone-form-box {
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .iphone-frame {
+        min-height: 370px;
+      }
+
+      .incentive-title {
+        font-size: 21px;
+      }
+
+      .incentive-sub {
+        font-size: 15px;
+      }
+
+      .perk {
+        padding: 14px;
+      }
+
+      .perk strong {
+        font-size: 14.5px;
+      }
+
+      .perk span {
+        font-size: 12.5px;
+      }
+
+      .footer {
+        padding: 24px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .footer-links {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 14px;
+      }
+
+      .footer-links a {
+        font-size: 14px;
+      }
+    }
+
+    /* ============ RESPONSIVE: ZEER KLEINE GSM ============ */
+    @media (max-width: 380px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .header-cta {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      h1 {
+        font-size: clamp(27px, 9vw, 34px);
+      }
+
+      .tm-mock {
+        max-width: 240px;
+      }
+
+      .tm-phone {
+        width: 100%;
+      }
+
+      .tm-screen {
+        min-height: 460px;
+      }
+
+      .button-primary,
+      .button-secondary {
+        font-size: 15px;
+        padding: 14px 16px;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============ TOEGANKELIJKHEID ============ */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -720,7 +1314,7 @@
         <div class="brand-mark">TM</div>
         <div class="brand-name">Tax Master</div>
       </a>
-      <a class="header-cta" href="#beta">Vraag vroege toegang</a>
+      <a class="header-cta" href="#beta">Beta aanvragen</a>
     </div>
   </header>
 
@@ -757,14 +1351,8 @@
             </p>
           </div>
 
-          <!-- ============ MOCKUP ============
-               Pas de teksten hieronder aan zodat ze overeenkomen met je echte app.
-               Echte screenshots gebruiken? Vervang de inhoud van elke <div class="tm-screen">
-               door: <img src="result.png" alt="Tax Master" style="width:100%;display:block;">
-               (upload result.png / question.png naar dezelfde map in je repo)
-          -->
+          <!-- ============ MOCKUP ============ -->
           <div class="tm-mock">
-            <!-- Iconen (Material) -->
             <svg width="0" height="0" style="position:absolute" aria-hidden="true">
               <symbol id="tm-i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
               <symbol id="tm-i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
@@ -772,7 +1360,6 @@
               <symbol id="tm-i-less" viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></symbol>
             </svg>
 
-            <!-- Achterste scherm: meerkeuzevraag -->
             <div class="tm-phone tm-phone-back">
               <div class="tm-screen">
                 <div class="tm-status"><span>12:30</span><span class="tm-dots"></span></div>
@@ -790,17 +1377,14 @@
               </div>
             </div>
 
-            <!-- Voorste scherm: resultaat -->
             <div class="tm-phone tm-phone-front">
               <div class="tm-screen">
                 <div class="tm-status"><span>12:30</span><span class="tm-dots"></span></div>
                 <div class="tm-appbar">Resultaat</div>
                 <div class="tm-content">
-
                   <div class="tm-section">
                     <div class="tm-section-title">VAK IV</div>
                     <div class="tm-rows">
-
                       <div class="tm-row">
                         <div class="tm-row-main">
                           <svg class="tm-ic"><use href="#tm-i-info"/></svg>
@@ -834,7 +1418,6 @@
                           <svg class="tm-ic"><use href="#tm-i-more"/></svg>
                         </div>
                       </div>
-
                     </div>
                   </div>
 
@@ -857,7 +1440,6 @@
                       </div>
                     </div>
                   </div>
-
                 </div>
               </div>
             </div>
@@ -932,7 +1514,7 @@
             data-tally-src="https://tally.so/embed/6DNVVJ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
             loading="lazy"
             width="100%"
-            height="200"
+            height="430"
             frameborder="0"
             marginheight="0"
             marginwidth="0"
@@ -968,7 +1550,7 @@
               data-tally-src="https://tally.so/embed/peOZYV?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
               loading="lazy"
               width="100%"
-              height="361"
+              height="370"
               frameborder="0"
               marginheight="0"
               marginwidth="0"
@@ -1051,20 +1633,25 @@
     </div>
   </footer>
 
-  <!-- Tally embed loader (voor beide formulieren) -->
+  <!-- Tally embed loader -->
   <script>
-    var d = document, w = "https://tally.so/widgets/embed.js",
-    v = function () {
-      "undefined" != typeof Tally
-        ? Tally.loadEmbeds()
-        : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
-            e.src = e.dataset.tallySrc;
-          });
-    };
-    if ("undefined" != typeof Tally) v();
-    else if (d.querySelector('script[src="' + w + '"]') == null) {
+    var d = document,
+        w = "https://tally.so/widgets/embed.js",
+        v = function () {
+          "undefined" != typeof Tally
+            ? Tally.loadEmbeds()
+            : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
+                e.src = e.dataset.tallySrc;
+              });
+        };
+
+    if ("undefined" != typeof Tally) {
+      v();
+    } else if (d.querySelector('script[src="' + w + '"]') == null) {
       var s = d.createElement("script");
-      s.src = w; s.onload = v; s.onerror = v;
+      s.src = w;
+      s.onload = v;
+      s.onerror = v;
       d.body.appendChild(s);
     }
   </script>
